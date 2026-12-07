@@ -1,0 +1,19 @@
+repositories {
+    mavenCentral()
+    google() // Needed for androidx
+}
+
+// FTC SDK libraries. These are shared by FtcRobotController and TeamCode.
+// Extra libraries (Pedro Pathing, Panels) go in TeamCode/build.gradle instead:
+// putting them here makes the FtcRobotController module fail to build.
+dependencies {
+    implementation 'org.firstinspires.ftc:Inspection:12.0.0'
+    implementation 'org.firstinspires.ftc:Blocks:12.0.0'
+    implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
+    implementation 'org.firstinspires.ftc:RobotServer:12.0.0'
+    implementation 'org.firstinspires.ftc:OnBotJava:12.0.0'
+    implementation 'org.firstinspires.ftc:Hardware:12.0.0'
+    implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
+    implementation 'org.firstinspires.ftc:Vision:12.0.0'
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+}

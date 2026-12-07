@@ -1,0 +1,38 @@
+apply plugin: 'com.android.application'
+
+//
+// build.gradle in TeamCode
+//
+// Most of the definitions for building your module reside in a common, shared
+// file 'build.common.gradle'. Being factored in this way makes it easier to
+// integrate updates to the FTC into your code. If you really need to customize
+// the build definitions, you can place those customizations in this file, but
+// please think carefully as to whether such customizations are really necessary
+// before doing so.
+
+// Custom definitions may go here
+
+// Include common definitions from above.
+apply from: '../build.common.gradle'
+apply from: '../build.dependencies.gradle'
+
+android {
+    namespace = 'org.firstinspires.ftc.teamcode'
+
+    packagingOptions {
+        jniLibs.useLegacyPackaging true
+    }
+}
+
+repositories {
+    maven { url = "https://mymaven.bylazar.com/releases" } // Panels
+}
+
+dependencies {
+    implementation project(':FtcRobotController')
+
+    // Extra libraries for TeamCode only.
+    implementation 'com.pedropathing:ftc:2.0.6'        // Pedro Pathing (autonomous paths)
+    implementation 'com.pedropathing:telemetry:1.0.0'
+    implementation 'com.bylazar:fullpanels:1.0.12'     // Panels dashboard (live-edit RobotConfig at 192.168.43.1:8001)
+}
